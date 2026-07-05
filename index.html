@@ -2,136 +2,149 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
 <title>Poker Rules</title>
 
 <style>
 :root{
-    --bg:#050814;
-    --card:rgba(17,28,51,0.92);
-    --border:#1f2a44;
+    --bg:#030712;
+    --panel: rgba(15, 23, 42, 0.75);
+    --border: rgba(56, 189, 248, 0.25);
     --text:#e5e7eb;
     --muted:#94a3b8;
     --accent:#38bdf8;
+    --gold:#fbbf24;
 }
 
-*{box-sizing:border-box;}
+/* RESET */
+*{
+    box-sizing:border-box;
+}
 
-body{
+html, body{
     margin:0;
+    padding:0;
+    height:100%;
+    background:var(--bg);
+    overflow-x:hidden;
     font-family:system-ui, -apple-system, Segoe UI, Roboto, Arial;
     color:var(--text);
-    overflow-x:hidden;
+    overscroll-behavior:none;
 }
 
-/* 🌌 animated background */
+/* CASINO BACKGROUND */
 .background{
     position:fixed;
     inset:0;
-    z-index:-2;
-    background: radial-gradient(circle at top, #0b1530, var(--bg));
+    z-index:-3;
+    background:
+        radial-gradient(circle at 20% 10%, rgba(56,189,248,0.15), transparent 40%),
+        radial-gradient(circle at 80% 30%, rgba(251,191,36,0.10), transparent 40%),
+        radial-gradient(circle at 50% 100%, rgba(56,189,248,0.08), transparent 60%),
+        linear-gradient(#030712, #050814);
 }
 
-/* floating particles */
-.particle{
+/* FLOATING LIGHTS */
+.glow{
     position:absolute;
-    width:5px;
-    height:5px;
+    width:6px;
+    height:6px;
     border-radius:50%;
-    background: rgba(56,189,248,0.35);
-    box-shadow:0 0 12px rgba(56,189,248,0.4);
+    background: rgba(56,189,248,0.4);
+    box-shadow: 0 0 20px rgba(56,189,248,0.6);
     animation: floatUp linear infinite;
+    opacity:0;
 }
 
 @keyframes floatUp{
-    from{transform:translateY(100vh); opacity:0;}
+    0%{
+        transform:translateY(110vh);
+        opacity:0;
+    }
     10%{opacity:0.7;}
-    to{transform:translateY(-10vh); opacity:0;}
+    100%{
+        transform:translateY(-20vh);
+        opacity:0;
+    }
 }
 
-/* header */
+/* HEADER */
 header{
     text-align:center;
-    padding:22px 14px 10px;
+    padding:26px 14px 10px;
 }
 
 header h1{
     margin:0;
-    font-size:22px;
-    letter-spacing:0.5px;
+    font-size:24px;
+    letter-spacing:1px;
+    text-shadow:0 0 20px rgba(56,189,248,0.4);
 }
 
-/* container */
+/* CONTAINER */
 .container{
     max-width:900px;
     margin:auto;
     padding:14px;
 }
 
-/* cards */
+/* CARDS */
 details{
-    background:var(--card);
+    background:var(--panel);
     border:1px solid var(--border);
-    border-radius:14px;
-    margin-bottom:10px;
+    border-radius:16px;
+    margin-bottom:12px;
     overflow:hidden;
-    backdrop-filter: blur(10px);
-    box-shadow:0 10px 30px rgba(0,0,0,0.35);
+    backdrop-filter: blur(12px);
+    box-shadow:
+        0 10px 30px rgba(0,0,0,0.5),
+        inset 0 0 20px rgba(56,189,248,0.05);
     transition:0.2s ease;
 }
 
 details:hover{
     transform:translateY(-2px);
-    border-color:rgba(56,189,248,0.4);
+    border-color:rgba(56,189,248,0.5);
 }
 
-/* summary */
+/* HEADER ROW */
 summary{
     cursor:pointer;
-    padding:14px;
-    font-weight:600;
+    padding:16px;
+    font-weight:700;
     list-style:none;
     display:flex;
     justify-content:space-between;
     align-items:center;
 }
 
-summary::-webkit-details-marker{display:none;}
+summary::-webkit-details-marker{
+    display:none;
+}
 
-/* content */
+/* CONTENT */
 .content{
-    padding:0 14px 14px;
+    padding:0 16px 16px;
     font-size:14px;
-    line-height:1.55;
-    opacity:0;
-    transform:translateY(-6px);
-    transition:0.2s ease;
+    line-height:1.6;
+    color:var(--text);
 }
 
-details[open] .content{
-    opacity:1;
-    transform:translateY(0);
-}
-
-/* tags */
+/* TAGS */
 .tag{
     display:inline-block;
-    background:rgba(56,189,248,0.08);
-    border:1px solid rgba(56,189,248,0.25);
-    padding:5px 9px;
+    background:rgba(251,191,36,0.08);
+    border:1px solid rgba(251,191,36,0.25);
+    padding:5px 10px;
     border-radius:10px;
     font-size:12px;
-    margin:3px 4px 0 0;
+    margin:4px 4px 0 0;
 }
 
-/* lists */
-ul{
-    margin:8px 0 0;
-    padding-left:18px;
-}
-
-li{
-    margin:6px 0;
+/* MOBILE */
+@media (max-width:600px){
+    header h1{font-size:20px;}
+    summary{font-size:14px;}
 }
 </style>
 </head>
@@ -141,7 +154,7 @@ li{
 <div class="background" id="bg"></div>
 
 <header>
-    <h1>🎴 Poker Rules</h1>
+    <h1>🎰 Poker Rules</h1>
 </header>
 
 <div class="container">
@@ -222,8 +235,8 @@ Blind structure may be adjusted by the host if needed for game flow.
 <details>
 <summary>🔁 Re-Raise Rule</summary>
 <div class="content">
-Each betting round is limited to a maximum of <b>2 re-raises per player per street</b>.<br><br>
-After limit is reached: only call, fold, or all-in allowed.
+Max 2 re-raises per player per street.<br><br>
+After limit: call, fold, or all-in only.
 </div>
 </details>
 
@@ -231,18 +244,8 @@ After limit is reached: only call, fold, or all-in allowed.
 <details>
 <summary>👀 Showdown Rule</summary>
 <div class="content">
-Players must keep cards protected until river action is complete.<br><br>
-
-A betting round is complete when all players have:
-<ul>
-<li>Called</li>
-<li>Folded</li>
-<li>Or gone all-in</li>
-</ul>
-
-No premature mucking before action is complete.<br><br>
-
-Once complete, all remaining players must reveal cards.
+Players must keep cards protected until action completes.<br><br>
+All remaining players must reveal after river.
 </div>
 </details>
 
@@ -251,7 +254,7 @@ Once complete, all remaining players must reveal cards.
 <summary>🔥 All-In Rules</summary>
 <div class="content">
 <ul>
-<li>Players only win up to amount contributed.</li>
+<li>Win only up to amount contributed.</li>
 <li>Side pots are used when necessary.</li>
 <li>No running it twice.</li>
 </ul>
@@ -263,9 +266,9 @@ Once complete, all remaining players must reveal cards.
 <summary>🚫 Table Rules</summary>
 <div class="content">
 <ul>
-<li>Players must keep cards fully protected.</li>
+<li>Cards must be fully protected.</li>
 <li>Exposed cards remain in play.</li>
-<li>Responsibility for protection is on player.</li>
+<li>Player is responsible for protection.</li>
 </ul>
 </div>
 </details>
@@ -275,8 +278,8 @@ Once complete, all remaining players must reveal cards.
 <summary>🧠 Table Conduct</summary>
 <div class="content">
 <ul>
-<li>No angle shooting or exploiting unclear situations.</li>
-<li>No hiding large chips or chip stacks.</li>
+<li>No angle shooting.</li>
+<li>No hiding chip stacks.</li>
 <li>Must act in turn.</li>
 <li>No intentional slow play.</li>
 </ul>
@@ -287,9 +290,9 @@ Once complete, all remaining players must reveal cards.
 <details>
 <summary>🏁 Cash Out</summary>
 <div class="content">
-Cash-out is based on chip count under a banker system.<br><br>
-All chip values are rounded down to the nearest whole dollar.<br><br>
-The host has final authority on all rulings and disputes.
+Banker system based on chip count.<br><br>
+Rounded down to nearest dollar.<br><br>
+Host has final authority on all rulings and disputes.
 </div>
 </details>
 
@@ -298,26 +301,26 @@ The host has final authority on all rulings and disputes.
 <script>
 const bg = document.getElementById("bg");
 
-function createParticles(){
+function spawnGlows(){
     const count = 40;
 
     for(let i=0;i<count;i++){
-        const p = document.createElement("div");
-        p.classList.add("particle");
+        const g = document.createElement("div");
+        g.className = "glow";
 
-        const size = Math.random()*4 + 2;
-        p.style.width = size + "px";
-        p.style.height = size + "px";
+        const size = Math.random()*5 + 3;
+        g.style.width = size + "px";
+        g.style.height = size + "px";
 
-        p.style.left = Math.random()*100 + "vw";
-        p.style.animationDuration = (12 + Math.random()*20) + "s";
-        p.style.animationDelay = Math.random()*10 + "s";
+        g.style.left = Math.random()*100 + "vw";
+        g.style.animationDuration = (10 + Math.random()*15) + "s";
+        g.style.animationDelay = Math.random()*10 + "s";
 
-        bg.appendChild(p);
+        bg.appendChild(g);
     }
 }
 
-createParticles();
+spawnGlows();
 </script>
 
 </body>
