@@ -7,26 +7,49 @@
 
 <style>
 :root{
-    --bg:#070b14;
-    --card:#111a2e;
-    --border:#22304a;
+    --bg:#050814;
+    --card:rgba(17,28,51,0.92);
+    --border:#1f2a44;
     --text:#e5e7eb;
     --muted:#94a3b8;
     --accent:#38bdf8;
 }
 
-*{
-    box-sizing:border-box;
-}
+*{box-sizing:border-box;}
 
 body{
     margin:0;
     font-family:system-ui, -apple-system, Segoe UI, Roboto, Arial;
-    background: radial-gradient(circle at top, #0b1530, var(--bg));
     color:var(--text);
+    overflow-x:hidden;
 }
 
-/* HEADER */
+/* 🌌 animated background */
+.background{
+    position:fixed;
+    inset:0;
+    z-index:-2;
+    background: radial-gradient(circle at top, #0b1530, var(--bg));
+}
+
+/* floating particles */
+.particle{
+    position:absolute;
+    width:5px;
+    height:5px;
+    border-radius:50%;
+    background: rgba(56,189,248,0.35);
+    box-shadow:0 0 12px rgba(56,189,248,0.4);
+    animation: floatUp linear infinite;
+}
+
+@keyframes floatUp{
+    from{transform:translateY(100vh); opacity:0;}
+    10%{opacity:0.7;}
+    to{transform:translateY(-10vh); opacity:0;}
+}
+
+/* header */
 header{
     text-align:center;
     padding:22px 14px 10px;
@@ -34,159 +57,119 @@ header{
 
 header h1{
     margin:0;
-    font-size:20px;
+    font-size:22px;
     letter-spacing:0.5px;
 }
 
-header p{
-    margin:6px 0 0;
-    font-size:12px;
-    color:var(--muted);
-}
-
-/* CONTAINER */
+/* container */
 .container{
     max-width:900px;
     margin:auto;
     padding:14px;
 }
 
-/* CARD */
-.card{
-    background: linear-gradient(145deg, rgba(17,26,46,0.95), rgba(12,18,34,0.95));
+/* cards */
+details{
+    background:var(--card);
     border:1px solid var(--border);
     border-radius:14px;
     margin-bottom:10px;
     overflow:hidden;
-    box-shadow: 0 8px 30px rgba(0,0,0,0.25);
-    transform: translateY(0);
-    transition: all 0.25s ease;
+    backdrop-filter: blur(10px);
+    box-shadow:0 10px 30px rgba(0,0,0,0.35);
+    transition:0.2s ease;
 }
 
-.card:hover{
-    transform: translateY(-2px);
-    border-color: rgba(56,189,248,0.4);
+details:hover{
+    transform:translateY(-2px);
+    border-color:rgba(56,189,248,0.4);
 }
 
-/* SUMMARY */
+/* summary */
 summary{
-    list-style:none;
     cursor:pointer;
-    padding:14px 14px;
+    padding:14px;
     font-weight:600;
+    list-style:none;
     display:flex;
     justify-content:space-between;
     align-items:center;
-    transition:0.2s;
 }
 
-summary::-webkit-details-marker{
-    display:none;
-}
+summary::-webkit-details-marker{display:none;}
 
-summary:hover{
-    color:var(--accent);
-}
-
-summary span{
-    font-size:11px;
-    color:var(--muted);
-}
-
-/* CONTENT */
+/* content */
 .content{
     padding:0 14px 14px;
     font-size:14px;
-    line-height:1.5;
-
+    line-height:1.55;
     opacity:0;
-    transform: translateY(-5px);
-    animation: fadeOut 0.2s forwards;
+    transform:translateY(-6px);
+    transition:0.2s ease;
 }
 
-/* OPEN ANIMATION */
 details[open] .content{
-    animation: fadeIn 0.25s ease forwards;
+    opacity:1;
+    transform:translateY(0);
 }
 
-@keyframes fadeIn{
-    from{
-        opacity:0;
-        transform: translateY(-8px);
-    }
-    to{
-        opacity:1;
-        transform: translateY(0);
-    }
-}
-
-@keyframes fadeOut{
-    from{
-        opacity:1;
-    }
-    to{
-        opacity:1;
-    }
-}
-
-/* CHIP TAGS */
+/* tags */
 .tag{
     display:inline-block;
-    background: rgba(56,189,248,0.08);
-    border:1px solid rgba(56,189,248,0.2);
-    padding:4px 8px;
-    border-radius:8px;
+    background:rgba(56,189,248,0.08);
+    border:1px solid rgba(56,189,248,0.25);
+    padding:5px 9px;
+    border-radius:10px;
     font-size:12px;
     margin:3px 4px 0 0;
-    transition:0.2s;
 }
 
-.tag:hover{
-    transform:scale(1.05);
-    border-color:var(--accent);
+/* lists */
+ul{
+    margin:8px 0 0;
+    padding-left:18px;
 }
 
-/* FOOTER MINIMAL */
-footer{
-    text-align:center;
-    font-size:11px;
-    color:var(--muted);
-    padding:18px;
-    opacity:0.6;
+li{
+    margin:6px 0;
 }
 </style>
 </head>
 
 <body>
 
+<div class="background" id="bg"></div>
+
 <header>
     <h1>🎴 Poker Rules</h1>
-    <p>Tap any section to expand</p>
 </header>
 
 <div class="container">
 
-<details class="card" open>
-<summary>🎮 Game Type <span>tap</span></summary>
+<!-- GAME TYPE -->
+<details open>
+<summary>🎮 Game Type</summary>
 <div class="content">
 Texas Hold’em – No Limit<br><br>
-Private home cash game. All players agree to house rules. Host rulings are final.
+This is a private home cash game governed by house rules. By playing, all players agree to follow these rules and accept all rulings by the host.
 </div>
 </details>
 
-<details class="card">
-<summary>💵 Buy-In <span>tap</span></summary>
+<!-- BUY IN -->
+<details>
+<summary>💵 Buy-In</summary>
 <div class="content">
 <ul>
-<li>Minimum buy-in decided before start</li>
-<li>Players verify stack before first hand</li>
-<li>Rebuys allowed unless stated otherwise</li>
+<li>Minimum buy in must be agreed upon before play begins.</li>
+<li>Each player is responsible for verifying their starting chip stack before play begins. Once play starts, chip counts are considered correct.</li>
+<li>Rebuys are allowed at any time unless agreed otherwise.</li>
 </ul>
 </div>
 </details>
 
-<details class="card">
-<summary>💰 Chip Values <span>tap</span></summary>
+<!-- CHIPS -->
+<details>
+<summary>💰 Chip Values</summary>
 <div class="content">
 <span class="tag">White $0.25</span>
 <span class="tag">Red $0.25</span>
@@ -195,106 +178,147 @@ Private home cash game. All players agree to house rules. Host rulings are final
 <span class="tag">Black $1.00</span>
 <span class="tag">Purple $2.50</span>
 <br><br>
-Chip colors are fixed values regardless of markings.
+Chip colors are fixed in value regardless of physical markings.
 </div>
 </details>
 
-<details class="card">
-<summary>🎯 Blinds <span>tap</span></summary>
+<!-- BLINDS -->
+<details>
+<summary>🎯 Blinds</summary>
 <div class="content">
 $0.25 / $0.50<br><br>
-May be adjusted by host if needed for game flow.
+Blind structure may be adjusted by the host if needed for game flow.
 </div>
 </details>
 
-<details class="card">
-<summary>🪑 Dealing Rules <span>tap</span></summary>
+<!-- DEALING -->
+<details>
+<summary>🪑 Dealing Rules</summary>
 <div class="content">
 <ul>
-<li>Dealer rotates clockwise each hand</li>
-<li>Small blind = left of dealer</li>
-<li>Big blind = left of small blind</li>
-<li>Deck shuffled every hand</li>
-<li>Cutting allowed on request</li>
+<li>Dealer may be fixed or rotating at host discretion.</li>
+<li>Dealer button moves clockwise after each hand.</li>
+<li>Small blind is left of dealer.</li>
+<li>Big blind is left of small blind.</li>
+<li>Cards must be shuffled before each hand.</li>
+<li>Deck may be cut by any player when requested.</li>
 </ul>
 </div>
 </details>
 
-<details class="card">
-<summary>🧠 Betting Rules <span>tap</span></summary>
+<!-- BETTING -->
+<details>
+<summary>🧠 Betting Rules</summary>
 <div class="content">
 <ul>
-<li>All actions in turn order</li>
-<li>Verbal actions are binding</li>
-<li>Chips pushed forward = committed</li>
+<li>All actions must be in turn order; out of turn bets are void.</li>
+<li>Verbal actions are binding (“call”, “raise”, “fold”).</li>
+<li>Chips released forward are committed to the pot.</li>
 </ul>
 </div>
 </details>
 
-<details class="card">
-<summary>🔁 Re-Raise Rule <span>tap</span></summary>
+<!-- RERAISE -->
+<details>
+<summary>🔁 Re-Raise Rule</summary>
 <div class="content">
-Max <b>2 re-raises per player per street</b><br><br>
-After limit: call, fold, or all-in only.
+Each betting round is limited to a maximum of <b>2 re-raises per player per street</b>.<br><br>
+After limit is reached: only call, fold, or all-in allowed.
 </div>
 </details>
 
-<details class="card">
-<summary>👀 Showdown <span>tap</span></summary>
+<!-- SHOWDOWN -->
+<details>
+<summary>👀 Showdown Rule</summary>
+<div class="content">
+Players must keep cards protected until river action is complete.<br><br>
+
+A betting round is complete when all players have:
+<ul>
+<li>Called</li>
+<li>Folded</li>
+<li>Or gone all-in</li>
+</ul>
+
+No premature mucking before action is complete.<br><br>
+
+Once complete, all remaining players must reveal cards.
+</div>
+</details>
+
+<!-- ALL IN -->
+<details>
+<summary>🔥 All-In Rules</summary>
 <div class="content">
 <ul>
-<li>No mucking before action completes</li>
-<li>Cards must stay visible</li>
-<li>All hands revealed after river action</li>
+<li>Players only win up to amount contributed.</li>
+<li>Side pots are used when necessary.</li>
+<li>No running it twice.</li>
 </ul>
 </div>
 </details>
 
-<details class="card">
-<summary>🔥 All-In <span>tap</span></summary>
+<!-- TABLE RULES -->
+<details>
+<summary>🚫 Table Rules</summary>
 <div class="content">
 <ul>
-<li>Win only up to contributed amount</li>
-<li>Side pots used when needed</li>
-<li>No running it twice</li>
+<li>Players must keep cards fully protected.</li>
+<li>Exposed cards remain in play.</li>
+<li>Responsibility for protection is on player.</li>
 </ul>
 </div>
 </details>
 
-<details class="card">
-<summary>🚫 Table Rules <span>tap</span></summary>
+<!-- CONDUCT -->
+<details>
+<summary>🧠 Table Conduct</summary>
 <div class="content">
 <ul>
-<li>Protect your cards at all times</li>
-<li>Exposed cards remain live</li>
-<li>No hiding chip stacks</li>
+<li>No angle shooting or exploiting unclear situations.</li>
+<li>No hiding large chips or chip stacks.</li>
+<li>Must act in turn.</li>
+<li>No intentional slow play.</li>
 </ul>
 </div>
 </details>
 
-<details class="card">
-<summary>🧠 Table Conduct <span>tap</span></summary>
+<!-- CASH OUT -->
+<details>
+<summary>🏁 Cash Out</summary>
 <div class="content">
-<ul>
-<li>No angle shooting</li>
-<li>No slow play abuse</li>
-<li>Act in turn always</li>
-</ul>
-</div>
-</details>
-
-<details class="card">
-<summary>🏁 Cash Out <span>tap</span></summary>
-<div class="content">
-Banker system based on chip count<br><br>
-Rounded down to nearest dollar<br><br>
-Host has final ruling authority.
+Cash-out is based on chip count under a banker system.<br><br>
+All chip values are rounded down to the nearest whole dollar.<br><br>
+The host has final authority on all rulings and disputes.
 </div>
 </details>
 
 </div>
 
-<footer></footer>
+<script>
+const bg = document.getElementById("bg");
+
+function createParticles(){
+    const count = 40;
+
+    for(let i=0;i<count;i++){
+        const p = document.createElement("div");
+        p.classList.add("particle");
+
+        const size = Math.random()*4 + 2;
+        p.style.width = size + "px";
+        p.style.height = size + "px";
+
+        p.style.left = Math.random()*100 + "vw";
+        p.style.animationDuration = (12 + Math.random()*20) + "s";
+        p.style.animationDelay = Math.random()*10 + "s";
+
+        bg.appendChild(p);
+    }
+}
+
+createParticles();
+</script>
 
 </body>
 </html>
