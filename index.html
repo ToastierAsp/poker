@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Poker Rules</title>
+
+<style>
+:root{
+    --bg:#070b14;
+    --card:#111a2e;
+    --border:#22304a;
+    --text:#e5e7eb;
+    --muted:#94a3b8;
+    --accent:#38bdf8;
+}
+
+*{
+    box-sizing:border-box;
+}
+
+body{
+    margin:0;
+    font-family:system-ui, -apple-system, Segoe UI, Roboto, Arial;
+    background: radial-gradient(circle at top, #0b1530, var(--bg));
+    color:var(--text);
+}
+
+/* HEADER */
+header{
+    text-align:center;
+    padding:22px 14px 10px;
+}
+
+header h1{
+    margin:0;
+    font-size:20px;
+    letter-spacing:0.5px;
+}
+
+header p{
+    margin:6px 0 0;
+    font-size:12px;
+    color:var(--muted);
+}
+
+/* CONTAINER */
+.container{
+    max-width:900px;
+    margin:auto;
+    padding:14px;
+}
+
+/* CARD */
+.card{
+    background: linear-gradient(145deg, rgba(17,26,46,0.95), rgba(12,18,34,0.95));
+    border:1px solid var(--border);
+    border-radius:14px;
+    margin-bottom:10px;
+    overflow:hidden;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.25);
+    transform: translateY(0);
+    transition: all 0.25s ease;
+}
+
+.card:hover{
+    transform: translateY(-2px);
+    border-color: rgba(56,189,248,0.4);
+}
+
+/* SUMMARY */
+summary{
+    list-style:none;
+    cursor:pointer;
+    padding:14px 14px;
+    font-weight:600;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    transition:0.2s;
+}
+
+summary::-webkit-details-marker{
+    display:none;
+}
+
+summary:hover{
+    color:var(--accent);
+}
+
+summary span{
+    font-size:11px;
+    color:var(--muted);
+}
+
+/* CONTENT */
+.content{
+    padding:0 14px 14px;
+    font-size:14px;
+    line-height:1.5;
+
+    opacity:0;
+    transform: translateY(-5px);
+    animation: fadeOut 0.2s forwards;
+}
+
+/* OPEN ANIMATION */
+details[open] .content{
+    animation: fadeIn 0.25s ease forwards;
+}
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform: translateY(-8px);
+    }
+    to{
+        opacity:1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeOut{
+    from{
+        opacity:1;
+    }
+    to{
+        opacity:1;
+    }
+}
+
+/* CHIP TAGS */
+.tag{
+    display:inline-block;
+    background: rgba(56,189,248,0.08);
+    border:1px solid rgba(56,189,248,0.2);
+    padding:4px 8px;
+    border-radius:8px;
+    font-size:12px;
+    margin:3px 4px 0 0;
+    transition:0.2s;
+}
+
+.tag:hover{
+    transform:scale(1.05);
+    border-color:var(--accent);
+}
+
+/* FOOTER MINIMAL */
+footer{
+    text-align:center;
+    font-size:11px;
+    color:var(--muted);
+    padding:18px;
+    opacity:0.6;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🎴 Poker Rules</h1>
+    <p>Tap any section to expand</p>
+</header>
+
+<div class="container">
+
+<details class="card" open>
+<summary>🎮 Game Type <span>tap</span></summary>
+<div class="content">
+Texas Hold’em – No Limit<br><br>
+Private home cash game. All players agree to house rules. Host rulings are final.
+</div>
+</details>
+
+<details class="card">
+<summary>💵 Buy-In <span>tap</span></summary>
+<div class="content">
+<ul>
+<li>Minimum buy-in decided before start</li>
+<li>Players verify stack before first hand</li>
+<li>Rebuys allowed unless stated otherwise</li>
+</ul>
+</div>
+</details>
+
+<details class="card">
+<summary>💰 Chip Values <span>tap</span></summary>
+<div class="content">
+<span class="tag">White $0.25</span>
+<span class="tag">Red $0.25</span>
+<span class="tag">Green $0.50</span>
+<span class="tag">Blue $0.50</span>
+<span class="tag">Black $1.00</span>
+<span class="tag">Purple $2.50</span>
+<br><br>
+Chip colors are fixed values regardless of markings.
+</div>
+</details>
+
+<details class="card">
+<summary>🎯 Blinds <span>tap</span></summary>
+<div class="content">
+$0.25 / $0.50<br><br>
+May be adjusted by host if needed for game flow.
+</div>
+</details>
+
+<details class="card">
+<summary>🪑 Dealing Rules <span>tap</span></summary>
+<div class="content">
+<ul>
+<li>Dealer rotates clockwise each hand</li>
+<li>Small blind = left of dealer</li>
+<li>Big blind = left of small blind</li>
+<li>Deck shuffled every hand</li>
+<li>Cutting allowed on request</li>
+</ul>
+</div>
+</details>
+
+<details class="card">
+<summary>🧠 Betting Rules <span>tap</span></summary>
+<div class="content">
+<ul>
+<li>All actions in turn order</li>
+<li>Verbal actions are binding</li>
+<li>Chips pushed forward = committed</li>
+</ul>
+</div>
+</details>
+
+<details class="card">
+<summary>🔁 Re-Raise Rule <span>tap</span></summary>
+<div class="content">
+Max <b>2 re-raises per player per street</b><br><br>
+After limit: call, fold, or all-in only.
+</div>
+</details>
+
+<details class="card">
+<summary>👀 Showdown <span>tap</span></summary>
+<div class="content">
+<ul>
+<li>No mucking before action completes</li>
+<li>Cards must stay visible</li>
+<li>All hands revealed after river action</li>
+</ul>
+</div>
+</details>
+
+<details class="card">
+<summary>🔥 All-In <span>tap</span></summary>
+<div class="content">
+<ul>
+<li>Win only up to contributed amount</li>
+<li>Side pots used when needed</li>
+<li>No running it twice</li>
+</ul>
+</div>
+</details>
+
+<details class="card">
+<summary>🚫 Table Rules <span>tap</span></summary>
+<div class="content">
+<ul>
+<li>Protect your cards at all times</li>
+<li>Exposed cards remain live</li>
+<li>No hiding chip stacks</li>
+</ul>
+</div>
+</details>
+
+<details class="card">
+<summary>🧠 Table Conduct <span>tap</span></summary>
+<div class="content">
+<ul>
+<li>No angle shooting</li>
+<li>No slow play abuse</li>
+<li>Act in turn always</li>
+</ul>
+</div>
+</details>
+
+<details class="card">
+<summary>🏁 Cash Out <span>tap</span></summary>
+<div class="content">
+Banker system based on chip count<br><br>
+Rounded down to nearest dollar<br><br>
+Host has final ruling authority.
+</div>
+</details>
+
+</div>
+
+<footer></footer>
+
+</body>
+</html>
