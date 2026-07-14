@@ -2,134 +2,720 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Poker Rules</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Poker Night &mdash; House Rules</title>
+<meta name="description" content="Official house rules and table etiquette for Poker Night — Texas Hold'em.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230b3d2b'/%3E%3Crect x='3' y='3' width='58' height='58' rx='10' fill='none' stroke='%23d4af37' stroke-width='2'/%3E%3Ctext x='32' y='43' font-family='Georgia, serif' font-size='34' font-weight='700' fill='%23d4af37' text-anchor='middle'%3E%E2%99%A0%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;900&family=Inter:wght@400;500;600;700&family=Cinzel+Decorative:wght@700;900&display=swap" rel="stylesheet">
 <style>
-:root{
---bg:#06110b;--bg2:#0c2318;--panel:rgba(18,32,24,.82);--border:#b8922f55;
---gold:#d9b45b;--text:#edf2ef;--muted:#b7c1bc;--accent:#2dd4bf;
+/* =========================================================
+   Poker Night — House Rules
+   ========================================================= */
+
+:root {
+  --felt-dark: #06281d;
+  --felt: #0b3d2b;
+  --felt-mid: #0f4a34;
+  --felt-light: #156b48;
+  --ink: #0a0f0c;
+  --cream: #f4ecd8;
+  --cream-dim: #cfc4a6;
+  --gold: #d4af37;
+  --gold-light: #f0d78c;
+  --gold-deep: #a9822a;
+  --red-suit: #b2273a;
+  --red-suit-light: #d84a5c;
+  --white: #fbf8f1;
+
+  --font-display: "Cinzel", "Cinzel Decorative", Georgia, serif;
+  --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --shadow-deep: 0 20px 50px rgba(0,0,0,0.45);
+  --shadow-card: 0 10px 25px rgba(0,0,0,0.35);
+  --radius: 14px;
 }
-*{box-sizing:border-box}
-html,body{margin:0;background:
-radial-gradient(circle at top,#123624 0,#06110b 55%,#030605 100%);
-color:var(--text);font-family:Inter,sans-serif;min-height:100%}
-body::before{
-content:"";position:fixed;inset:-30%;
-background:
-radial-gradient(circle,#d9b45b12 1px,transparent 2px);
-background-size:180px 180px;
-animation:drift 45s linear infinite;
-pointer-events:none;z-index:-2}
-@keyframes drift{from{transform:translate(0,0)}to{transform:translate(120px,80px)}}
-header{padding:38px 18px 20px;text-align:center}
-h1{font-family:Cinzel,serif;color:var(--gold);margin:0;font-size:clamp(2rem,5vw,3.2rem)}
-p.sub{color:var(--muted);max-width:700px;margin:12px auto 0}
-.wrap{max-width:900px;margin:auto;padding:0 16px 40px}
-#search{width:100%;padding:14px 16px;border-radius:14px;border:1px solid #ffffff18;background:#13231bcc;color:white;font-size:16px;margin:0 0 20px}
-details{background:var(--panel);border:1px solid var(--border);border-radius:16px;margin:12px 0;overflow:hidden;backdrop-filter:blur(8px);transition:.25s}
-details:hover{transform:translateY(-2px);box-shadow:0 10px 30px #0006}
-summary{list-style:none;padding:18px;font-weight:700;cursor:pointer;font-size:1.03rem}
-summary::-webkit-details-marker{display:none}
-.content{padding:0 18px 18px;line-height:1.65;color:#edf2ef}
-ul{padding-left:20px}
-.tag{display:inline-block;margin:4px;padding:7px 10px;border-radius:999px;background:#d9b45b20;border:1px solid #d9b45b55;font-size:.9rem}
-footer{text-align:center;color:var(--muted);padding:28px 12px}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scrollbar-color: var(--gold-deep) var(--felt-dark);
+  scrollbar-width: thin;
+}
+
+/* Themed scrollbar (WebKit/Blink) — dark felt track, gold thumb */
+::-webkit-scrollbar { width: 12px; height: 12px; }
+
+::-webkit-scrollbar-track {
+  background: var(--felt-dark);
+  border-left: 1px solid rgba(212,175,55,0.12);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--gold-light), var(--gold) 60%, var(--gold-deep));
+  border-radius: 999px;
+  border: 2px solid var(--felt-dark);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, var(--gold-light), var(--gold));
+}
+
+::-webkit-scrollbar-corner { background: var(--felt-dark); }
+
+body {
+  font-family: var(--font-body);
+  background:
+    radial-gradient(ellipse at 20% -10%, rgba(21,107,72,0.35), transparent 55%),
+    radial-gradient(ellipse at 90% 10%, rgba(21,107,72,0.25), transparent 50%),
+    var(--felt-dark);
+  color: var(--cream);
+  line-height: 1.6;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* subtle felt texture */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.5;
+  background-image:
+    radial-gradient(rgba(255,255,255,0.025) 1px, transparent 1px);
+  background-size: 3px 3px;
+}
+
+.table-edge {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  box-shadow: inset 0 0 0 10px rgba(212,175,55,0.06), inset 0 0 120px rgba(0,0,0,0.55);
+}
+
+h1, h2, h3 { font-family: var(--font-display); letter-spacing: 0.02em; }
+
+a { color: inherit; text-decoration: none; }
+
+img, svg { display: block; max-width: 100%; }
+
+/* ===================== NAV ===================== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(6, 40, 29, 0.85);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(212,175,55,0.25);
+}
+
+.nav-wrap {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0.9rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.15rem;
+  letter-spacing: 0.12em;
+  color: var(--gold-light);
+}
+
+.brand-suit {
+  color: var(--gold);
+  font-size: 1.3rem;
+  transform: translateY(-1px);
+}
+
+.site-nav {
+  display: flex;
+  gap: 2rem;
+}
+
+.site-nav a {
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--cream-dim);
+  position: relative;
+  padding: 0.3rem 0.1rem;
+  transition: color 0.25s ease;
+}
+
+.site-nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 100%;
+  bottom: -2px;
+  height: 2px;
+  background: var(--gold);
+  transition: right 0.3s ease;
+}
+
+.site-nav a:hover,
+.site-nav a.active {
+  color: var(--gold-light);
+}
+
+.site-nav a:hover::after,
+.site-nav a.active::after {
+  right: 0;
+}
+
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 34px;
+  height: 34px;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.nav-toggle span {
+  display: block;
+  height: 2px;
+  background: var(--gold-light);
+  border-radius: 2px;
+}
+
+/* ===================== HERO ===================== */
+.hero {
+  position: relative;
+  min-height: 92vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+  padding: 6rem 1.5rem 4rem;
+  background:
+    radial-gradient(circle at 50% 30%, rgba(21,107,72,0.55), transparent 60%),
+    linear-gradient(180deg, var(--felt) 0%, var(--felt-dark) 100%);
+}
+
+.hero-suits { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+
+.hero-suits .suit {
+  position: absolute;
+  color: rgba(212,175,55,0.08);
+  font-size: 10rem;
+  line-height: 1;
+  animation: float 9s ease-in-out infinite;
+}
+
+.suit.s1 { top: 6%; left: 4%; font-size: 8rem; animation-delay: 0s; }
+.suit.h1 { top: 55%; left: -2%; font-size: 11rem; color: rgba(178,39,58,0.10); animation-delay: 1.2s; }
+.suit.d1 { bottom: 4%; right: 6%; font-size: 9rem; color: rgba(178,39,58,0.10); animation-delay: 2.1s; }
+.suit.c1 { top: 8%; right: 2%; font-size: 10rem; animation-delay: 0.6s; }
+.suit.s2 { bottom: -4%; left: 30%; font-size: 7rem; animation-delay: 3s; }
+.suit.h2 { top: 40%; right: 22%; font-size: 6rem; color: rgba(178,39,58,0.08); animation-delay: 1.8s; }
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-22px) rotate(4deg); }
+}
+
+.hero-inner { position: relative; z-index: 2; max-width: 720px; }
+
+.hero-kicker {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1.25rem;
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(3rem, 11vw, 6.2rem);
+  line-height: 0.95;
+  color: var(--white);
+  text-shadow: 0 4px 30px rgba(0,0,0,0.5);
+  display: flex;
+  flex-direction: column;
+}
+
+.hero-title-accent {
+  background: linear-gradient(180deg, var(--gold-light) 10%, var(--gold) 55%, var(--gold-deep) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-rule {
+  display: flex;
+  justify-content: center;
+  gap: 1.1rem;
+  margin: 1.75rem 0 1.5rem;
+  font-size: 1.4rem;
+}
+
+.hero-rule span:nth-child(1),
+.hero-rule span:nth-child(4) { color: var(--gold); }
+.hero-rule span:nth-child(2),
+.hero-rule span:nth-child(3) { color: var(--red-suit-light); }
+
+.hero-sub {
+  color: var(--cream-dim);
+  font-size: 1.05rem;
+  max-width: 520px;
+  margin: 0 auto 2.5rem;
+}
+
+.cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.95rem 2.1rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--gold-light), var(--gold) 55%, var(--gold-deep));
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.03em;
+  box-shadow: 0 12px 30px rgba(212,175,55,0.28), 0 2px 0 rgba(0,0,0,0.2) inset;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.cta-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 18px 40px rgba(212,175,55,0.4);
+}
+
+.cta-arrow { display: inline-block; animation: bob 1.6s ease-in-out infinite; }
+
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(4px); }
+}
+
+/* ===================== SECTIONS ===================== */
+main { position: relative; z-index: 2; }
+
+.section {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 6rem 1.5rem;
+}
+
+.section-alt {
+  max-width: none;
+  background: linear-gradient(180deg, rgba(0,0,0,0.18), rgba(0,0,0,0.02));
+  border-top: 1px solid rgba(212,175,55,0.12);
+  border-bottom: 1px solid rgba(212,175,55,0.12);
+}
+
+.section-alt > * { max-width: 1200px; margin-left: auto; margin-right: auto; }
+.section-alt .house-grid { max-width: 1200px; margin-left: auto; margin-right: auto; }
+
+.section-head {
+  text-align: center;
+  max-width: 640px;
+  margin: 0 auto 3.5rem;
+}
+
+.eyebrow {
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.75rem;
+}
+
+.section-head h2 {
+  font-size: clamp(2rem, 4.5vw, 2.9rem);
+  color: var(--white);
+  margin-bottom: 0.9rem;
+}
+
+.section-lead {
+  color: var(--cream-dim);
+  font-size: 1.02rem;
+}
+
+/* ===================== HOUSE RULES ===================== */
+.house-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+}
+
+.house-card {
+  background: linear-gradient(160deg, rgba(212,175,55,0.07), rgba(255,255,255,0.015));
+  border: 1px solid rgba(212,175,55,0.25);
+  border-radius: var(--radius);
+  padding: 1.8rem 1.9rem;
+  box-shadow: var(--shadow-card);
+  position: relative;
+  overflow: hidden;
+}
+
+.house-card::before {
+  content: "";
+  position: absolute;
+  top: -30%;
+  right: -20%;
+  width: 160px;
+  height: 160px;
+  background: radial-gradient(circle, rgba(212,175,55,0.12), transparent 70%);
+  pointer-events: none;
+}
+
+.house-card-wide { grid-column: span 2; }
+
+.house-tag {
+  display: inline-block;
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+  background: rgba(212,175,55,0.12);
+  border: 1px solid rgba(212,175,55,0.35);
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  margin-bottom: 0.85rem;
+}
+
+.house-card h3 {
+  color: var(--white);
+  font-size: 1.3rem;
+  margin-bottom: 0.5rem;
+}
+
+.house-highlight {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.6rem;
+  color: var(--gold-light);
+  margin-bottom: 0.6rem;
+}
+
+.house-card p {
+  color: var(--cream-dim);
+  font-size: 0.95rem;
+}
+
+.house-card p strong { color: var(--gold-light); font-weight: 600; }
+
+/* ===================== ETIQUETTE ===================== */
+.etiquette-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.5rem 2rem;
+}
+
+.etiquette-item {
+  padding-left: 1.2rem;
+  border-left: 2px solid var(--gold);
+}
+
+.etiquette-item h3 {
+  font-size: 1.05rem;
+  color: var(--white);
+  margin-bottom: 0.4rem;
+}
+
+.etiquette-item p {
+  color: var(--cream-dim);
+  font-size: 0.92rem;
+}
+
+/* ===================== FOOTER ===================== */
+.site-footer {
+  text-align: center;
+  padding: 4rem 1.5rem 3rem;
+  border-top: 1px solid rgba(212,175,55,0.15);
+  position: relative;
+  z-index: 2;
+}
+
+.footer-suits {
+  font-size: 1.5rem;
+  letter-spacing: 0.8rem;
+  color: var(--gold);
+  margin-bottom: 1rem;
+  opacity: 0.8;
+}
+
+.site-footer p {
+  color: var(--cream-dim);
+  font-family: var(--font-display);
+  letter-spacing: 0.05em;
+  margin-bottom: 1.4rem;
+}
+
+.back-top {
+  font-size: 0.85rem;
+  color: var(--gold);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s ease;
+}
+
+.back-top:hover { border-color: var(--gold); }
+
+/* ===================== REVEAL ON SCROLL ===================== */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal.in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .suit { animation: none !important; }
+  .cta-arrow { animation: none !important; }
+}
+
+/* ===================== RESPONSIVE ===================== */
+@media (max-width: 860px) {
+  .house-card-wide,
+  .house-grid { grid-template-columns: 1fr; }
+  .house-card-wide { grid-column: span 1; }
+}
+
+@media (max-width: 720px) {
+  .site-nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: rgba(6,40,29,0.97);
+    border-bottom: 1px solid rgba(212,175,55,0.25);
+    flex-direction: column;
+    gap: 0;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease;
+  }
+  .site-nav.open { max-height: 400px; }
+  .site-nav a {
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid rgba(212,175,55,0.08);
+  }
+  .nav-toggle { display: flex; }
+  .section { padding: 4rem 1.25rem; }
+  .hero { min-height: 85vh; padding: 7rem 1.25rem 3rem; }
+}
+
+@media (max-width: 480px) {
+  .hero-title { font-size: clamp(2.6rem, 15vw, 3.5rem); }
+  .house-tag { font-size: 0.62rem; }
+}
 </style>
 </head>
 <body>
-<header>
-<h1>♠ Poker Rules ♣</h1>
-<p class="sub">Private No‑Limit Texas Hold'em Home Cash Game</p>
+
+<div class="table-edge" aria-hidden="true"></div>
+
+<!-- ===== NAV ===== -->
+<header class="site-header" id="top">
+  <div class="nav-wrap">
+    <a class="brand" href="#top">
+      <span class="brand-suit">&spades;</span>
+      <span class="brand-text">POKER&nbsp;NIGHT</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="site-nav" id="siteNav">
+      <a href="#house-rules" data-nav>House Rules</a>
+      <a href="#etiquette" data-nav>Etiquette</a>
+    </nav>
+  </div>
 </header>
 
-<div class="wrap">
-<input id="search" placeholder="Search rules (all-in, showdown, chips...)">
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="hero-suits" aria-hidden="true">
+    <span class="suit s1">&spades;</span>
+    <span class="suit h1">&hearts;</span>
+    <span class="suit d1">&diams;</span>
+    <span class="suit c1">&clubs;</span>
+    <span class="suit s2">&spades;</span>
+    <span class="suit h2">&hearts;</span>
+  </div>
+  <div class="hero-inner">
+    <p class="hero-kicker">No&#8209;Limit Texas&nbsp;Hold&rsquo;em</p>
+    <h1 class="hero-title">POKER<span class="hero-title-accent">NIGHT</span></h1>
+    <div class="hero-rule"><span>&spades;</span><span>&hearts;</span><span>&diams;</span><span>&clubs;</span></div>
+    <p class="hero-sub">Everything you need to know before you sit down at the table &mdash; house rules and table etiquette.</p>
+    <a href="#house-rules" class="cta-btn">Read the Rules <span class="cta-arrow">&darr;</span></a>
+  </div>
+</section>
 
-<details open><summary>🎮 Game Type</summary><div class="content">
-Texas Hold'em – No Limit.<br><br>
-This is a private home cash game governed by house rules. By playing, all players agree to follow these rules and accept all rulings by the host.
-</div></details>
+<main>
 
-<details><summary>💵 Buy-In</summary><div class="content"><ul>
-<li>Minimum buy-in must be agreed upon before play begins.</li>
-<li>Each player is responsible for verifying their starting chip stack before play begins. Once play starts, chip counts are considered correct.</li>
-<li>Rebuys are allowed at any time unless agreed otherwise.</li>
-</ul></div></details>
+  <!-- ===== HOUSE RULES ===== -->
+  <section id="house-rules" class="section section-alt">
+    <div class="section-head">
+      <p class="eyebrow">Read Before You Sit Down</p>
+      <h2>House Rules</h2>
+      <p class="section-lead">Standard Hold&rsquo;em, with a few rules specific to this table.</p>
+    </div>
 
-<details><summary>💰 Chip Values</summary><div class="content">
-<span class="tag">White = $0.25</span>
-<span class="tag">Red = $0.25</span>
-<span class="tag">Green = $0.50</span>
-<span class="tag">Blue = $0.50</span>
-<span class="tag">Black = $1.00</span>
-<span class="tag">Purple = $2.50</span>
-<p>Chip colors are fixed in value regardless of physical markings.</p>
-</div></details>
+    <div class="house-grid">
+      <div class="house-card">
+        <span class="house-tag">Stakes</span>
+        <h3>Buy&#8209;In</h3>
+        <p class="house-highlight">$20 minimum</p>
+        <p>Rebuys are allowed any time you&rsquo;re running low on chips &mdash; just ask the host.</p>
+      </div>
+      <div class="house-card">
+        <span class="house-tag">Stakes</span>
+        <h3>Blinds</h3>
+        <p class="house-highlight">$0.25 / $0.50</p>
+        <p>Small blind and big blind, posted before every hand and rotating with the dealer button.</p>
+      </div>
+      <div class="house-card house-card-wide">
+        <span class="house-tag">Important</span>
+        <h3>Protect Your Cards</h3>
+        <p>If you expose your hole cards to another player &mdash; on purpose or by accident &mdash; that player is <strong>not obligated to act on that information</strong>. They&rsquo;re free to play their hand however they choose. It is entirely on you to keep your cards protected. No do&#8209;overs.</p>
+      </div>
+      <div class="house-card house-card-wide">
+        <span class="house-tag">Important</span>
+        <h3>Winners Show Their Hand</h3>
+        <p>The winner of <strong>every</strong> hand is required to table their cards, even if everyone else has folded. No mucking a winning hand &mdash; the table always gets to see how the pot was won.</p>
+      </div>
+      <div class="house-card house-card-wide">
+        <span class="house-tag">Important</span>
+        <h3>Show One, Show All</h3>
+        <p>If you show your hand to one player at the table, <strong>any other player can request to see it too</strong>. You can&rsquo;t selectively reveal your cards to a friend and keep them hidden from the rest of the table.</p>
+      </div>
+      <div class="house-card house-card-wide">
+        <span class="house-tag">Important</span>
+        <h3>The 7&#8209;2 Offsuit Rule</h3>
+        <p>If you have 7&#8209;2 offsuit as your hole cards in a given round and you win the hand, <strong>everyone at the table owes you $0.50</strong> &mdash; even if they folded early. As long as you got cards that round, you pay, whether you stayed in or not.</p>
+      </div>
+      <div class="house-card house-card-wide">
+        <span class="house-tag">Chips</span>
+        <h3>Big Chips Up Front</h3>
+        <p>Your highest&#8209;denomination chips must be stacked at the <strong>front</strong> of your stack, clearly visible to the table. No hiding big chips behind your smaller ones.</p>
+      </div>
+      <div class="house-card house-card-wide">
+        <span class="house-tag">Important</span>
+        <h3>Verbal Is Binding</h3>
+        <p>If you say &ldquo;raise&rdquo; or &ldquo;call,&rdquo; you&rsquo;re committed &mdash; even before chips hit the table.</p>
+      </div>
+    </div>
+  </section>
 
-<details><summary>🎯 Blinds</summary><div class="content">
-$0.25 / $0.50<br><br>
-Blind structure may be adjusted by the host if needed for game flow.
-</div></details>
+  <!-- ===== ETIQUETTE ===== -->
+  <section id="etiquette" class="section">
+    <div class="section-head">
+      <p class="eyebrow">Play Nice</p>
+      <h2>Table Etiquette</h2>
+      <p class="section-lead">A few standard courtesies that keep the game fair and moving.</p>
+    </div>
 
-<details><summary>🪑 Dealing Rules</summary><div class="content"><ul>
-<li>Dealer may be fixed or rotating at the host's discretion.</li>
-<li>Dealer button moves clockwise after each hand.</li>
-<li>Small blind is posted by the player immediately left of the dealer.</li>
-<li>Big blind is posted by the player immediately left of the small blind.</li>
-<li>Cards must be shuffled before each hand. The deck may be cut by any player when requested within reason.</li>
-</ul></div></details>
+    <div class="etiquette-grid">
+      <div class="etiquette-item">
+        <h3>Act in Turn</h3>
+        <p>Wait for the action to reach you. Acting out of turn gives away information to other players.</p>
+      </div>
+      <div class="etiquette-item">
+        <h3>One Player to a Hand</h3>
+        <p>No coaching, no table talk about hands still in play, no showing your cards to the rail.</p>
+      </div>
+      <div class="etiquette-item">
+        <h3>Keep the Game Moving</h3>
+        <p>Be ready to act when it&rsquo;s your turn. Step away between hands, not during them.</p>
+      </div>
+      <div class="etiquette-item">
+        <h3>Chips Talk, Not Chatter</h3>
+        <p>Announce your bets clearly and let your chips do the rest of the talking.</p>
+      </div>
+    </div>
+  </section>
 
-<details><summary>🧠 Betting Rules</summary><div class="content"><ul>
-<li>All actions must be taken in turn order. Out-of-turn action may be ruled binding or withdrawn at the host's discretion.</li>
-<li>Verbal actions are binding.</li>
-<li>Chips released forward into the betting area are committed to the pot.</li>
-<li>Raises must meet the minimum legal raise amount under standard No-Limit Texas Hold'em rules.</li>
-</ul></div></details>
+</main>
 
-<details><summary>👀 Showdown</summary><div class="content">
-Players must protect their cards until the hand is complete.<br><br>
-After final betting action, the winning hand must be tabled if required to claim the pot. Players who are not required to show may muck unless house circumstances require otherwise.
-</div></details>
-
-<details><summary>🔥 All-In Rules</summary><div class="content"><ul>
-<li>A player may only win from each opponent up to the amount they contributed.</li>
-<li>Side pots are used when necessary.</li>
-<li>Running it twice is not permitted.</li>
-</ul></div></details>
-
-<details><summary>🚫 Table Rules & Card Protection</summary><div class="content"><ul>
-<li>Players are responsible for protecting their own cards.</li>
-<li>If cards become exposed, they remain live unless ruled otherwise.</li>
-<li>No hiding high denomination chips behind smaller chips.</li>
-</ul></div></details>
-
-<details><summary>🤝 Table Conduct</summary><div class="content"><ul>
-<li>No angle shooting or intentional exploitation of unclear situations.</li>
-<li>Respect the action and act in turn.</li>
-<li>Keep the game moving; excessive stalling may be addressed by the host.</li>
-</ul></div></details>
-
-<details><summary>🏁 Cash Out</summary><div class="content">
-Cash-out is based on chip count using the banker system.<br><br>
-Chip values are rounded down to the nearest whole dollar for settlement.<br><br>
-The host has final authority on all rulings, interpretations, and disputes.
-</div></details>
-
-<footer>Good luck and have fun! ♠ ♥ ♦ ♣</footer>
-</div>
+<footer class="site-footer">
+  <div class="footer-suits" aria-hidden="true">&spades; &hearts; &diams; &clubs;</div>
+  <p>Good luck at the table.</p>
+  <a href="#top" class="back-top">Back to Top &uarr;</a>
+</footer>
 
 <script>
-const s=document.getElementById('search');
-s.addEventListener('input',()=>{
- const q=s.value.toLowerCase();
- document.querySelectorAll('details').forEach(d=>{
-   const hit=d.innerText.toLowerCase().includes(q);
-   d.style.display=hit?'':'none';
-   if(hit&&q)d.open=true;
- });
+// Mobile nav toggle
+const navToggle = document.getElementById('navToggle');
+const siteNav = document.getElementById('siteNav');
+
+navToggle.addEventListener('click', () => {
+  const isOpen = siteNav.classList.toggle('open');
+  navToggle.setAttribute('aria-expanded', String(isOpen));
+});
+
+siteNav.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', () => {
+    siteNav.classList.remove('open');
+    navToggle.setAttribute('aria-expanded', 'false');
+  });
+});
+
+// Active section highlighting
+const navLinks = document.querySelectorAll('[data-nav]');
+const sections = Array.from(navLinks).map(link =>
+  document.querySelector(link.getAttribute('href'))
+).filter(Boolean);
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    const id = entry.target.getAttribute('id');
+    const link = document.querySelector(`.site-nav a[href="#${id}"]`);
+    if (!link) return;
+    if (entry.isIntersecting) {
+      navLinks.forEach(l => l.classList.remove('active'));
+      link.classList.add('active');
+    }
+  });
+}, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
+
+sections.forEach(section => observer.observe(section));
+
+// Reveal-on-scroll for cards
+const revealTargets = document.querySelectorAll('.house-card, .etiquette-item');
+
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('in-view');
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.15, rootMargin: '0px 0px -10% 0px' });
+
+revealTargets.forEach(el => {
+  el.classList.add('reveal');
+  revealObserver.observe(el);
+  // Safety net: guarantee visibility even if the observer never fires
+  // (e.g. a throttled/backgrounded tab), so content can't get stuck hidden.
+  setTimeout(() => el.classList.add('in-view'), 2500);
 });
 </script>
 </body>
