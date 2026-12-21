@@ -1,0 +1,12 @@
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Temporary media/export files
+*.trf
+*.ps1
+
+# Local only
+.claude/
+print/
+poker.backup.html
