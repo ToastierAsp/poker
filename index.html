@@ -243,7 +243,8 @@ footer a { color: var(--gold); font-size: .88rem; }
     <div class="hero-media">
       <div class="fade">
         <video id="tour" muted loop playsinline preload="metadata" poster="assets/table-tour-poster.webp" aria-label="Walk-around video of the poker table set up with cards and chips">
-          <source media="(max-width: 720px)" src="assets/table-tour-720.mp4" type="video/mp4">
+          <!-- phones (touch screen, upright or sideways) get 720p; computers and tablets get 1080p at any window size -->
+          <source media="(pointer: coarse) and (max-width: 720px), (pointer: coarse) and (max-height: 500px)" src="assets/table-tour-720.mp4" type="video/mp4">
           <source src="assets/table-tour-1080.mp4" type="video/mp4">
         </video>
       </div>
