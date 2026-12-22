@@ -234,7 +234,8 @@ footer a { color: var(--gold); font-size: .88rem; }
 
 <a class="skip" href="#house-rules">Skip to the rules</a>
 
-<header class="site-header" id="top">
+<!-- no id="top" here: the header follows the page, so "#top" must be left to mean the very top -->
+<header class="site-header">
   <div class="wrap nav">
     <a class="brand" href="#top"><span class="chip" aria-hidden="true"></span>Poker Night</a>
     <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="siteNav">&#9776;</button>
@@ -401,6 +402,7 @@ const nav = document.getElementById('siteNav');
 const setMenu = open => { nav.classList.toggle('open', open); toggle.setAttribute('aria-expanded', String(open)); };
 toggle.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
 nav.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+document.querySelector('.brand').addEventListener('click', () => setMenu(false));
 addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
 
 // Video: plays silently while on screen; visitors who prefer reduced motion get a still frame
