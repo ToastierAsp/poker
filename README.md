@@ -9,7 +9,7 @@ Live site: https://toastierasp.github.io/poker/
 | Path | What it is |
 | --- | --- |
 | `index.html` | The whole page: text, styles and script |
-| `assets/` | The table video (two sizes), its still frames, and three photos |
+| `assets/` | The table video (two sizes), its still frames, three photos, and the chip pictures for the loading screen |
 
 No build step. Open `index.html` in a browser, or publish with GitHub Pages
 (Settings → Pages → Deploy from a branch → `main`, root folder).

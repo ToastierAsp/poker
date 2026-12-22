@@ -220,9 +220,17 @@ footer a { color: var(--gold); font-size: .88rem; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .js .reveal { opacity: 1; translate: none; }
 }
+
+/* ---------- loading screen ---------- */
+#loader { position: fixed; inset: 0; z-index: 200; overflow: hidden; cursor: pointer; background: #07100f; animation: bail 0s 8s forwards; }
+@keyframes bail { to { visibility: hidden; } }   /* if the script ever fails, the page still shows */
+#loader canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+@media print { #loader { display: none; } }
 </style>
+<noscript><style>#loader { display: none; }</style></noscript>
 </head>
 <body>
+<div id="loader" aria-hidden="true"><canvas></canvas></div>
 
 <a class="skip" href="#house-rules">Skip to the rules</a>
 
@@ -242,7 +250,7 @@ footer a { color: var(--gold); font-size: .88rem; }
   <section class="hero">
     <div class="hero-media">
       <div class="fade">
-        <video id="tour" muted loop playsinline preload="metadata" poster="assets/table-tour-poster.webp" aria-label="Walk-around video of the poker table set up with cards and chips">
+        <video id="tour" muted loop playsinline preload="auto" poster="assets/table-tour-poster.webp" aria-label="Walk-around video of the poker table set up with cards and chips">
           <!-- phones (touch screen, upright or sideways) get 720p; computers and tablets get 1080p at any window size -->
           <source media="(pointer: coarse) and (max-width: 720px), (pointer: coarse) and (max-height: 500px)" src="assets/table-tour-720.mp4" type="video/mp4">
           <source src="assets/table-tour-1080.mp4" type="video/mp4">
@@ -437,6 +445,306 @@ const reveal = new IntersectionObserver(entries => entries.forEach(entry => {
 document.querySelectorAll('.reveal').forEach(el => reveal.observe(el));
 setTimeout(() => document.querySelectorAll('.reveal').forEach(el => el.classList.add('in')), 2500);
 
+</script>
+<script>
+// loading screen: a short motion graphic with the house chips and the 7-2, which then bursts open into the page
+(() => {
+  const box = document.getElementById('loader'), video = document.getElementById('tour');
+  const canvas = box.querySelector('canvas'), ctx = canvas.getContext('2d');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const CHIPS = { white: { src: 'assets/chip-white.webp', phase: 0.265, rim: 'rgb(188,190,170)', stripe: 'rgb(90,114,154)' }, green: { src: 'assets/chip-green.webp', phase: 0.003, rim: 'rgb(80,136,111)', stripe: 'rgb(215,220,206)' }, red: { src: 'assets/chip-red.webp', phase: 0.218, rim: 'rgb(179,76,68)', stripe: 'rgb(215,217,203)' }, black: { src: 'assets/chip-black.webp', phase: -0.13, rim: 'rgb(97,100,94)', stripe: 'rgb(212,214,201)' }, purple: { src: 'assets/chip-purple.webp', phase: 0.323, rim: 'rgb(118,111,148)', stripe: 'rgb(213,219,208)' }, blue: { src: 'assets/chip-blue.webp', phase: 0.218, rim: 'rgb(57,73,118)', stripe: 'rgb(217,214,201)' } };
+  for (const c of Object.values(CHIPS)) { c.img = new Image(); c.img.src = c.src; }
+  // every visit a different chip leads (never the same as last time), and the wheel starts somewhere new
+  const COLOURS = ['red', 'blue', 'green', 'purple', 'black', 'white'];
+  let previous = null;
+  try { previous = localStorage.getItem('pokerChip'); } catch {}
+  const pool = COLOURS.filter(c => c !== previous);
+  const lead = pool[Math.floor(Math.random() * pool.length)];
+  try { localStorage.setItem('pokerChip', lead); } catch {}
+  const others = COLOURS.filter(c => c !== lead);
+  for (let i = others.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [others[i], others[j]] = [others[j], others[i]]; }
+  const ORDER = [lead, ...others];
+  const DIR = Math.random() < .5 ? -1 : 1, BASE = Math.random() * Math.PI * 2;      // which way it turns, where it starts
+  const GOLD = '#d9b566', HI = '#f6e2ab', LO = '#9c7736', RED = '#c4403c', CREAM = '#f5f0e4', TAU = Math.PI * 2;
+  const clamp = v => Math.max(0, Math.min(1, v));
+  const at = (t, from, dur) => clamp((t - from) / dur);
+  const outCubic = p => 1 - (1 - p) ** 3;
+  const inCubic = p => p * p * p;
+  const outBack = (p, k = 1.7) => 1 + (k + 1) * (p - 1) ** 3 + k * (p - 1) ** 2;
+  const drift = Array.from({ length: 14 }, (_, i) => ({ x: Math.random(), y: Math.random(), v: .03 + Math.random() * .06, s: 5 + Math.random() * 9, r: Math.random() * TAU, kind: 'shdc'[i % 4] }));
+
+  function suit(kind, x, y, s, colour) {                     // drawn as shapes, so phones never swap in emoji
+    ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.fillStyle = colour; ctx.beginPath();
+    if (kind === 'd') { ctx.moveTo(0, -1); ctx.quadraticCurveTo(.35, -.45, .75, 0); ctx.quadraticCurveTo(.35, .45, 0, 1); ctx.quadraticCurveTo(-.35, .45, -.75, 0); ctx.quadraticCurveTo(-.35, -.45, 0, -1); }
+    if (kind === 'h') { ctx.moveTo(0, .95); ctx.bezierCurveTo(-1.5, -.1, -.75, -1.25, 0, -.45); ctx.bezierCurveTo(.75, -1.25, 1.5, -.1, 0, .95); }
+    if (kind === 's') { ctx.moveTo(0, -1); ctx.bezierCurveTo(1.5, .1, .75, 1.05, .08, .4); ctx.lineTo(.32, 1); ctx.lineTo(-.32, 1); ctx.lineTo(-.08, .4); ctx.bezierCurveTo(-.75, 1.05, -1.5, .1, 0, -1); }
+    if (kind === 'c') {
+      for (const [px, py] of [[0, -.48], [-.5, .18], [.5, .18]]) { ctx.moveTo(px + .44, py); ctx.arc(px, py, .44, 0, TAU); }
+      ctx.moveTo(-.1, .05); ctx.lineTo(.1, .05); ctx.lineTo(.32, 1); ctx.lineTo(-.32, 1);
+    }
+    ctx.fill(); ctx.restore();
+  }
+
+  // one chip: coloured rim with its six stripes, then the photographed face on top
+  function chip(type, x, y, R, tilt, spin, roll, alpha) {
+    const c = CHIPS[type], flat = Math.max(Math.abs(tilt), .07), ry = R * flat;
+    const h = R * .24 * Math.sqrt(1 - Math.min(1, tilt * tilt));
+    ctx.save(); ctx.globalAlpha = alpha; ctx.translate(x, y); ctx.rotate(roll);
+    const rim = new Path2D();
+    rim.ellipse(0, h / 2, R, ry, 0, 0, Math.PI); rim.lineTo(-R, -h / 2);
+    rim.ellipse(0, -h / 2, R, ry, 0, Math.PI, 0, true); rim.closePath();
+    ctx.fillStyle = c.rim; ctx.fill(rim);
+    ctx.fillStyle = c.stripe;
+    for (let k = 0; k < 6; k++) {
+      const mid = (((spin + c.phase + k * Math.PI / 3) % TAU) + TAU) % TAU;
+      for (const m of [mid, mid - TAU]) {
+        const a = Math.max(0, m - .17), b = Math.min(Math.PI, m + .17);
+        if (b <= a) continue;
+        ctx.beginPath();
+        ctx.moveTo(R * Math.cos(a), ry * Math.sin(a) - h / 2); ctx.lineTo(R * Math.cos(b), ry * Math.sin(b) - h / 2);
+        ctx.lineTo(R * Math.cos(b), ry * Math.sin(b) + h / 2); ctx.lineTo(R * Math.cos(a), ry * Math.sin(a) + h / 2); ctx.fill();
+      }
+    }
+    ctx.fillStyle = 'rgba(0,0,0,.28)'; ctx.fill(rim);
+    ctx.translate(0, -h / 2);
+    ctx.save(); ctx.scale(1, flat); ctx.rotate(spin); if (c.img.complete && c.img.naturalWidth) ctx.drawImage(c.img, -R, -R, R * 2, R * 2); ctx.restore();
+    const light = ctx.createLinearGradient(-R, -ry, R * .6, ry);
+    light.addColorStop(0, 'rgba(255,246,220,.14)'); light.addColorStop(.5, 'rgba(0,0,0,0)'); light.addColorStop(1, 'rgba(0,0,0,.3)');
+    ctx.beginPath(); ctx.ellipse(0, 0, R, ry, 0, 0, TAU); ctx.fillStyle = light; ctx.fill();
+    ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(255,255,255,.22)'; ctx.stroke();
+    ctx.restore();
+  }
+
+  const rounded = (x, y, w, h, r) => ctx.roundRect ? ctx.roundRect(x, y, w, h, r) : ctx.rect(x, y, w, h);   // older iPhones
+
+  // a playing card; flip 0 shows the back, 1 the face
+  function card(cw, ch, flip, rank, kind) {
+    const turn = -Math.cos(Math.PI * flip), colour = kind === 'd' || kind === 'h' ? '#c2262e' : '#16161c';
+    ctx.scale(Math.max(.03, Math.abs(turn)), 1);
+    ctx.beginPath(); rounded(-cw / 2, -ch / 2, cw, ch, cw * .09);
+    ctx.shadowColor = 'rgba(0,0,0,.6)'; ctx.shadowBlur = ch * .16; ctx.shadowOffsetY = ch * .07;
+    ctx.fillStyle = turn > 0 ? '#f8f5ee' : '#8f2529'; ctx.fill();
+    ctx.shadowColor = 'transparent';
+    if (turn <= 0) {
+      ctx.beginPath(); rounded(-cw * .4, -ch * .43, cw * .8, ch * .86, cw * .06); ctx.strokeStyle = HI; ctx.lineWidth = cw * .025; ctx.stroke();
+      suit('s', 0, 0, cw * .2, HI);
+      return;
+    }
+    ctx.strokeStyle = '#4a5592'; ctx.lineWidth = Math.max(1, cw * .012); ctx.strokeRect(-cw * .25, -ch * .37, cw * .5, ch * .74);
+    for (const half of [0, Math.PI]) {
+      ctx.save(); ctx.rotate(half);
+      ctx.fillStyle = colour; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = `500 ${ch * .165}px Inter, Arial, sans-serif`;
+      ctx.fillText(rank, -cw * .37, -ch * .37);
+      suit(kind, -cw * .37, -ch * .23, ch * .047, colour);
+      ctx.restore();
+    }
+    const pips = rank === '2' ? [[0, -.22], [0, .22]] : [[-.12, -.25], [.12, -.25], [0, -.125], [-.12, 0], [.12, 0], [-.12, .25], [.12, .25]];
+    for (const [px, py] of pips) suit(kind, px * cw, py * ch, ch * .058, colour);
+  }
+
+  function ring(x, y, r, from, to, colour, width) {
+    ctx.beginPath(); ctx.arc(x, y, r, from, to); ctx.strokeStyle = colour; ctx.lineWidth = width; ctx.stroke();
+  }
+  function star(x, y, r, alpha) {
+    if (alpha <= 0) return;
+    ctx.save(); ctx.translate(x, y); ctx.globalAlpha = alpha; ctx.fillStyle = '#fff6dc'; ctx.beginPath(); ctx.moveTo(0, -r);
+    for (let k = 1; k <= 4; k++) ctx.quadraticCurveTo(0, 0, r * Math.sin(k * TAU / 4), -r * Math.cos(k * TAU / 4));
+    ctx.fill(); ctx.restore();
+  }
+
+  // t: seconds since the start. out: seconds since the exit began, or -1
+  function draw(t, out) {
+    const w = box.clientWidth, H = box.clientHeight, dpr = Math.min(devicePixelRatio || 1, 2);
+    if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(H * dpr)) { canvas.width = Math.round(w * dpr); canvas.height = Math.round(H * dpr); }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const cx = w / 2, cy = H / 2, far = Math.hypot(w, H) / 2;
+    const Rr = Math.min(w * .37, H * .31, 300), cr = Rr * .165;
+    const wind = out < 0 ? 0 : outCubic(at(out, 0, .25));      // the wheel pulls in...
+    const burst = out < 0 ? 0 : inCubic(at(out, .25, .55));    // ...then flies apart
+    const fade = out < 0 ? 1 : 1 - at(out, .25, .3);
+    const spin = DIR * (t * .45 + wind * .55 + burst * 2.4);
+    const lands = ORDER.map((_, k) => .1 + k * .11 + .52);
+    const pulse = lands.reduce((sum, land) => sum + (t > land ? Math.max(0, 1 - (t - land) / .25) : 0), 0);
+
+    const bg = ctx.createRadialGradient(cx, cy, 0, cx, cy, far);
+    bg.addColorStop(0, '#15342c'); bg.addColorStop(.45, '#0b1b1a'); bg.addColorStop(1, '#04070a');
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, w, H);
+
+    ctx.save(); ctx.translate(cx, cy); ctx.rotate(t * .16 * DIR);     // turning beams of light
+    const beam = ctx.createRadialGradient(0, 0, Rr * .8, 0, 0, far);
+    beam.addColorStop(0, `rgba(246,226,171,${.072 * at(t, 0, .6)})`); beam.addColorStop(1, 'rgba(246,226,171,0)');
+    ctx.fillStyle = beam;
+    for (let k = 0; k < 12; k++) { ctx.beginPath(); ctx.moveTo(0, 0); ctx.arc(0, 0, far, k * TAU / 12, k * TAU / 12 + TAU / 26); ctx.fill(); }
+    ctx.restore();
+
+    ctx.globalAlpha = .17;
+    for (const d of drift) {
+      ctx.save(); ctx.translate(d.x * w, ((((d.y - t * d.v) % 1.1) + 1.1) % 1.1 - .05) * H); ctx.rotate(d.r + t * .5);
+      suit(d.kind, 0, 0, d.s, d.kind === 'h' || d.kind === 'd' ? RED : GOLD); ctx.restore();
+    }
+    ctx.globalAlpha = fade;
+
+    // compass rays and red-and-gold arcs, after the logo on the table
+    ctx.lineCap = 'round';
+    const reveal = outCubic(at(t, 0, .8));
+    for (let k = 0; k < 60 * reveal; k++) {
+      const a = -TAU / 4 + k * TAU / 60 + t * .12 * DIR, long = k % 5 === 0;
+      const r1 = Rr * (1.25 + pulse * .025) * (1 + burst * .8), r2 = r1 + Rr * (long ? .15 : .065);
+      ctx.beginPath(); ctx.moveTo(cx + r1 * Math.cos(a), cy + r1 * Math.sin(a)); ctx.lineTo(cx + r2 * Math.cos(a), cy + r2 * Math.sin(a));
+      ctx.strokeStyle = long ? HI : LO; ctx.lineWidth = long ? 2.5 : 1.5; ctx.stroke();
+    }
+    for (let k = 0; k < 6; k++) {
+      const grow = outCubic(at(t, .15 + k * .05, .6)), a = (-t * .7 - wind) * DIR + k * TAU / 6;
+      if (grow) ring(cx, cy, Rr * 1.18 * (1 + burst * .9), a, a + TAU / 6 * .6 * grow, k % 2 ? GOLD : RED, Rr * .032);
+    }
+
+    // the track under the chips doubles as the loading bar
+    const loaded = at(t, .1, 2.3), head = -TAU / 4 + TAU * loaded, track = Rr * (1 - .13 * wind) * (1 + burst * 1.6);
+    ring(cx, cy, track, 0, TAU, 'rgba(217,181,102,.18)', 2);
+    ring(cx, cy, track, -TAU / 4, head, GOLD, 2.5);
+    if (loaded < 1) star(cx + track * Math.cos(head), cy + track * Math.sin(head), cr * .5, fade);
+
+    for (let k = 0; k < 6; k++) {                              // gold diamonds pop in between the chips
+      const a = -TAU / 4 + BASE + (k + .5) * TAU / 6 + spin, s = at(t, 1.2 + k * .04, .3);
+      if (s) suit('d', cx + track * Math.cos(a), cy + track * Math.sin(a), Rr * .045 * outBack(s, 3), HI);
+    }
+
+    ORDER.forEach((type, k) => {                               // the six chips spiral in
+      const t0 = .1 + k * .11, p = calm ? 1 : at(t, t0, .52);
+      if (!p || (k === 0 && out >= 0)) return;                 // on the way out the lead chip is drawn last, on top
+      const slot = -TAU / 4 + BASE + DIR * k * TAU / 6 + spin;
+      const place = q => {
+        const from = far + cr * 2, r = (from + (Rr - from) * outBack(q, .9)) * (1 - .13 * wind) + burst * far * 1.3;
+        const a = slot - DIR * (1 - outCubic(q)) * 2.4;
+        return [cx + r * Math.cos(a), cy + r * Math.sin(a)];
+      };
+      const tilt = q => Math.cos((1 - q) * Math.PI * 4) * .91, face = k * .7 + t * 1.1;
+      if (p < 1) for (let j = 3; j > 0; j--) {                  // motion trail
+        const q = p - j * .055;
+        if (q > 0) { const [gx, gy] = place(q); chip(type, gx, gy, cr, tilt(q), face, (1 - q) * 4, .26 - j * .065); }
+      }
+      const [x, y] = place(p);
+      if (p === 1) {
+        const sh = ctx.createRadialGradient(x, y + cr * .4, cr * .4, x, y + cr * .4, cr * 1.5);
+        sh.addColorStop(0, `rgba(0,0,0,${.5 * fade})`); sh.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.globalAlpha = 1; ctx.fillStyle = sh; ctx.fillRect(x - cr * 2, y - cr * 2, cr * 4, cr * 4);
+      }
+      chip(type, x, y, cr, tilt(p), face, (1 - p) * 4, 1);
+      const e = t - t0 - .52;                                   // ripple and sparks as it lands
+      if (!calm && e >= 0 && e < .4) {
+        const q = e / .4;
+        ctx.globalAlpha = (1 - q) * .9;
+        ring(x, y, cr * (1.05 + 1.3 * outCubic(q)), 0, TAU, HI, 2);
+        for (let s = 0; s < 8; s++) {
+          const a = s * TAU / 8 + k, r1 = cr * (1.2 + 1.5 * outCubic(q)), r2 = r1 + cr * .45 * (1 - q);
+          ctx.beginPath(); ctx.moveTo(x + r1 * Math.cos(a), y + r1 * Math.sin(a)); ctx.lineTo(x + r2 * Math.cos(a), y + r2 * Math.sin(a));
+          ctx.strokeStyle = s % 2 ? HI : RED; ctx.lineWidth = 2.5; ctx.stroke();
+        }
+      }
+      ctx.globalAlpha = fade;
+    });
+
+    const ch = Rr * .78, cw = ch * .7;                          // the 7-2 is dealt in and flips over
+    for (const [rank, kind, side, t0] of [['7', 'd', -1, .72], ['2', 'c', 1, .88]]) {
+      const p = calm ? 1 : at(t, t0, .55);
+      if (!p) continue;
+      const e = outCubic(p), bob = p === 1 ? Math.sin(t * 3 + side) * Rr * .012 : 0;
+      ctx.save();
+      ctx.globalAlpha = fade * clamp(p * 4);
+      ctx.translate(cx + side * cw * .45 * e, cy - Rr * .17 + (1 - e) * Rr * 1.2 + bob);
+      ctx.rotate(side * .17 * e - side * (1 - e) * 1.8);
+      ctx.scale(1 + burst * .7, 1 + burst * .7);
+      card(cw, ch, outCubic(at(p, .15, .75)), rank, kind);
+      ctx.restore();
+    }
+
+    const size = Rr * .23, ty = cy + Rr * .44;                  // the title pops in a letter at a time
+    const plain = `800 ${size}px "Playfair Display", Georgia, serif`, slanted = 'italic ' + plain;
+    ctx.textBaseline = 'middle'; ctx.textAlign = 'center';
+    ctx.font = plain; const w1 = ctx.measureText('Poker ').width;
+    ctx.font = slanted; const w2 = ctx.measureText('Night').width;
+    let index = 0;
+    for (const [word, font, start, gold] of [['Poker ', plain, cx - (w1 + w2) / 2, false], ['Night', slanted, cx - (w1 + w2) / 2 + w1, true]]) {
+      ctx.font = font;
+      for (let i = 0; i < word.length; i++, index++) {
+        const p = calm ? 1 : at(t, 1.15 + index * .045, .34);
+        if (!p || word[i] === ' ') continue;
+        const e = outBack(p, 2.6), x = start + ctx.measureText(word.slice(0, i)).width + ctx.measureText(word[i]).width / 2;
+        ctx.save(); ctx.globalAlpha = fade * clamp(p * 2.5); ctx.translate(x, ty + (1 - e) * size * .8); ctx.scale(Math.max(.01, e), Math.max(.01, e));
+        ctx.shadowColor = 'rgba(0,0,0,.75)'; ctx.shadowBlur = 14; ctx.shadowOffsetY = 4;
+        let paint = CREAM;
+        if (gold) { paint = ctx.createLinearGradient(0, -size / 2, 0, size / 2); paint.addColorStop(0, '#fff3d0'); paint.addColorStop(.55, GOLD); paint.addColorStop(1, LO); }
+        ctx.fillStyle = paint; ctx.fillText(word[i], 0, 0); ctx.restore();
+      }
+    }
+    const line = outCubic(at(t, 1.65, .35));
+    if (line) {
+      const half = Rr * .55 * line, grad = ctx.createLinearGradient(cx - half, 0, cx + half, 0);
+      grad.addColorStop(0, 'rgba(217,181,102,0)'); grad.addColorStop(.5, HI); grad.addColorStop(1, 'rgba(217,181,102,0)');
+      ctx.fillStyle = grad; ctx.fillRect(cx - half, ty + size * .62, half * 2, 1.5);
+    }
+    ctx.globalAlpha = fade * at(t, 1.8, .35);
+    ctx.font = `600 ${Math.max(9.5, Rr * .062)}px Inter, Arial, sans-serif`; ctx.fillStyle = GOLD;
+    if ('letterSpacing' in ctx) ctx.letterSpacing = '.24em';
+    ctx.fillText('TEXAS HOLD’EM', cx, ty + size);
+    if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
+    ctx.globalAlpha = 1;
+    const twinkle = from => Math.sin(Math.PI * at(t, from, .5)) * fade;
+    star(cx + (w1 + w2) / 2, ty - size * .5, size * .45, twinkle(1.9));
+    star(cx - (w1 + w2) / 2, ty + size * .25, size * .3, twinkle(2.15));
+    star(cx + cw * .55, cy - Rr * .5, size * .38, twinkle(1.55));
+
+    if (out < 0) return 0;
+    const travel = at(out, .16, .34), move = travel * travel * (3 - 2 * travel), zoom = inCubic(at(out, .46, .46));
+    const slot = -TAU / 4 + BASE + spin, orbit = Rr * (1 - .13 * wind) * (1 - move);
+    const middle = cr + (Rr * .62 - cr) * move, R = middle + (far * 1.75 - middle) * zoom;
+    chip(lead, cx + orbit * Math.cos(slot), cy + orbit * Math.sin(slot), R, .91 + .09 * move, t * 1.1 + zoom * 2.2 * DIR, 0, 1);
+    return R * .62 * outCubic(at(out, .44, .16));             // how wide the window through the chip is
+  }
+
+  let start = null, exitAt = null, raf, finished = false;
+  const overflow = document.documentElement.style.overflow;
+  function done() {
+    if (finished) return;
+    finished = true;
+    cancelAnimationFrame(raf); box.remove(); document.documentElement.style.overflow = overflow;
+    removeEventListener('keydown', leave);
+  }
+  function leave() {                                            // a tap or key press skips ahead
+    if (start === null) return done();
+    if (exitAt === null) exitAt = (performance.now() - start) / 1000;
+    box.style.pointerEvents = 'none';
+  }
+  function frame(now) {
+    if (finished) return;
+    start ??= now;
+    const t = (now - start) / 1000;
+    const ready = video.readyState >= 3 && !video.classList.contains('waiting');
+    // long enough to see it all, then as soon as the video can play; never more than 3.5s
+    if (exitAt === null && (calm ? t > .9 : (ready && t > 2.45) || t > 3.5)) exitAt = t;
+    const out = exitAt === null ? -1 : t - exitAt;
+    try {
+      if (calm) {                                               // reduced motion: a still picture that fades
+        draw(3, -1);
+        if (out >= 0) box.style.opacity = 1 - clamp(out / .3);
+        if (out > .3) return done();
+      } else {
+        const hole = draw(t, out);
+        if (hole > 0) box.style.webkitMaskImage = box.style.maskImage = `radial-gradient(circle at 50% 50%, transparent ${hole}px, #000 ${hole + 2}px)`;
+        if (out >= .93) return done();
+      }
+    } catch { return done(); }                                  // never leave the page covered
+    raf = requestAnimationFrame(frame);
+  }
+  document.documentElement.style.overflow = 'hidden';
+  setTimeout(done, 8000);
+  const fonts = ['800 40px "Playfair Display"', 'italic 800 40px "Playfair Display"', '600 12px Inter'].map(f => document.fonts.load(f));
+  const pictures = Object.values(CHIPS).map(c => c.img.decode());
+  Promise.race([Promise.allSettled([...fonts, ...pictures]), new Promise(r => setTimeout(r, 1200))])
+    .then(() => { raf = requestAnimationFrame(frame); });
+  box.addEventListener('click', leave);
+  addEventListener('keydown', leave);
+})();
 </script>
 </body>
 </html>
